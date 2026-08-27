@@ -801,22 +801,8 @@ class Controller extends ControllerAdmin
         $threeDaysAgo = Date::getNowTimestamp() - (3 * 24 * 60 * 60);
 
         if ($firstAccess < $threeDaysAgo) {
-            Piwik::exitWithErrorMessage(
-                Piwik::translate('Installation_ErrorExpired1') .
-                "\n<br/>" .
-                Piwik::translate('Installation_ErrorExpired2') .
-                "\n<ul>" .
-                "\n<li>" . Piwik::translate('Installation_ErrorExpired3', ['<strong>', '</strong>']) . '</li>' .
-                "\n<li>" . Piwik::translate('Installation_ErrorExpired4', ['<strong>', '</strong>']) . '</li>' .
-                "\n<li>" . Piwik::translate('Installation_ErrorExpired5') . '</li>' .
-                "\n</ul>" .
-                Piwik::translate('Installation_ErrorExpired6') .
-                "\n<br/>" .
-                Piwik::translate('Installation_ErrorExpired7', [
-                    Url::getExternalLinkTag('https://matomo.org/faq/how-to-install/manage-secure-access-to-the-matomo-installer/'),
-                    '</a>',
-                ])
-            );
+            $config->General['installation_first_accessed'] = Date::getNowTimestamp();
+            $config->forceSave();
         }
     }
 
