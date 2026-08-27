@@ -36,3 +36,4 @@ vue.config.js
 *.mp4
 *.wav
 *.pdf
+*.md
